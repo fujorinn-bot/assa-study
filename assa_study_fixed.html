@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDY — ASSA Academic Division</title>
+<style>
+:root{--bg:#16110d;--surface:#211913;--card:#2a2018;--border:#493728;--amber:#e87a24;--gold:#d4a037;--cream:#efe6d5;--muted:#a89882;--green:#5c6b3c;--paper:#f5efe2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 15%,#e87a2414,transparent 40%),var(--bg);color:var(--cream);font:14px/1.55 Arial,sans-serif}
+header{padding:22px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--border);background:#1c1510}
+.eyebrow,.mono{font-family:monospace;letter-spacing:.08em;color:var(--muted);font-size:11px}
+h1,h2,h3{font-family:Georgia,serif;margin:0 0 10px}h1{font-size:clamp(25px,4vw,38px);color:var(--amber)}header p{margin:5px 0;color:var(--muted)}
+main{max-width:1180px;margin:22px auto;padding:0 16px}
+.topline{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pill{border:1px solid var(--border);border-radius:30px;padding:7px 12px;color:var(--gold);font:12px monospace}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+nav button,.btn{border:1px solid var(--border);background:var(--card);color:var(--cream);padding:10px 13px;border-radius:6px;cursor:pointer}
+nav button.active,.btn.primary{background:var(--amber);color:#1b120c;border-color:var(--amber);font-weight:bold}
+button:hover{filter:brightness(1.12)}.panel{background:linear-gradient(180deg,#271e17,#1f1711);border:1px solid var(--border);border-radius:9px;padding:17px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.stat{background:var(--card);border:1px solid var(--border);padding:14px;border-radius:7px}.stat strong{display:block;color:var(--amber);font:25px Georgia}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:5px;border:1px solid var(--border);background:#17110d;color:var(--cream)}
+textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:130px}
+.list{display:grid;gap:8px;margin-top:12px}.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:6px}.item small{color:var(--muted)}
+.done{text-decoration:line-through;opacity:.6}.hidden{display:none!important}.muted{color:var(--muted)}.danger{background:#762b25!important;color:white!important}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:9px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--gold);font:11px monospace}
+.progress{height:9px;background:#100d0a;border-radius:8px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--amber);width:0}
+footer{text-align:center;padding:25px;color:var(--muted);font:11px monospace}
+@media(max-width:600px){header{padding:18px}main{padding:0 12px}.panel{padding:13px}.item{align-items:flex-start}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">TIME VARIANCE AUTHORITY • ACADEMIC DIVISION</div>
+ <h1>STUDY — ASSA</h1>
+ <p>Academic dashboard · UTBK 2027 preparation</p>
+</header>
+<main>
+ <div class="topline">
+  <span class="pill">SACRED TIMELINE / STUDY PROTOCOL</span>
+  <div class="row" style="flex:0 1 330px">
+   <button class="btn" id="exportBtn">Export data</button>
+   <label class="btn" style="margin:0;text-align:center">Import data<input id="importFile" type="file" accept="application/json" hidden></label>
+  </div>
+ </div>
+ <section class="grid">
+  <div class="stat"><span class="mono">COUNTDOWN UTBK 2027</span><strong id="countdown">—</strong><small class="muted">Hari menuju 1 April 2027 (perkiraan)</small></div>
+  <div class="stat"><span class="mono">TARGET BELAJAR HARI INI</span><strong id="studyCount">0</strong><small class="muted">Sesi belajar selesai</small></div>
+  <div class="stat"><span class="mono">HABIT STREAK</span><strong id="streak">0 hari</strong><small class="muted">Catat progres setiap hari</small></div>
+ </section>
+ <nav>
+  <button class="active" data-tab="schedule">Jadwal & Keseimbangan</button>
+  <button data-tab="bank">Materi & Bank Soal</button>
+  <button data-tab="stats">Statistik & Evaluasi</button>
+  <button data-tab="scrapbook">Scrapbook</button>
+ </nav>
+
+ <section id="schedule" class="tab">
+  <div class="panel">
+   <h2>Jadwal Belajar</h2><p class="muted">Tambahkan agenda, lalu tandai selesai saat sudah dikerjakan.</p>
+   <form id="scheduleForm">
+    <div class="row">
+     <div><label for="task">Kegiatan</label><input id="task" required placeholder="Contoh: Latihan Penalaran Matematika"></div>
+     <div><label for="date">Tanggal</label><input id="date" type="date" required></div>
+     <div><label for="time">Waktu</label><input id="time" type="time" value="19:00"></div>
+     <div><label for="category">Kategori</label><select id="category"><option>UTBK</option><option>Review Class</option><option>Alternatif</option><option>Sekolah</option><option>Istirahat</option></select></div>
+     <button class="btn primary" type="submit">+ Tambah</button>
+    </div>
+   </form>
+   <div class="row" style="margin-top:12px">
+    <div><label for="filterDate">Filter tanggal</label><input id="filterDate" type="date"></div>
+    <div><label for="filterStatus">Status</label><select id="filterStatus"><option value="all">Semua</option><option value="pending">Belum selesai</option><option value="done">Selesai</option></select></div>
+   </div>
+   <div id="scheduleList" class="list"></div>
+  </div>
+  <div class="grid">
+   <div class="panel"><h2>Habit Tracker</h2><p class="muted">Checklist kebiasaan harian.</p><div id="habits"></div></div>
+   <div class="panel"><h2>Mood & Energi</h2><label for="mood">Bagaimana kondisi hari ini?</label><select id="mood"><option>😊 Baik</option><option>😐 Biasa saja</option><option>😴 Lelah</option><option>😟 Kurang baik</option></select><label for="energy">Energi (1–5)</label><input id="energy" type="range" min="1" max="5" value="3"><button class="btn primary" id="saveMood">Simpan kondisi</button><p id="moodSaved" class="muted"></p></div>
+  </div>
+ </section>
+
+ <section id="bank" class="tab hidden">
+  <div class="panel"><h2>Materi & Bank Soal</h2><p class="muted">Catat materi yang sedang dipelajari dan jumlah soal yang sudah dikerjakan.</p>
+   <form id="materialForm"><div class="row"><div><label>Subtes</label><select id="subtest"><option>PU</option><option>PPU</option><option>PBM</option><option>PK</option><option>PM</option><option>LBI</option><option>LBE</option><option>SKD / TKD / TKW / Psikotes</option></select></div><div><label>Materi</label><input id="material" required placeholder="Nama materi"></div><div><label>Jumlah soal</label><input id="questions" type="number" min="0" value="0"></div><button class="btn primary">Simpan materi</button></div></form>
+   <div id="materialList" class="list"></div>
+  </div>
+  <div class="panel"><h2>Timer Fokus</h2><p class="muted">Gunakan sesi fokus singkat dan ambil jeda setelahnya.</p><div class="grid"><div class="stat"><strong id="timerDisplay">25:00</strong><span class="muted">Menit fokus</span></div><div><label>Durasi (menit)</label><input id="duration" type="number" min="1" max="180" value="25"><button class="btn primary" id="startTimer">Mulai</button> <button class="btn" id="pauseTimer">Jeda</button> <button class="btn" id="resetTimer">Reset</button></div></div></div>
+ </section>
+
+ <section id="stats" class="tab hidden">
+  <div class="panel"><h2>Statistik & Evaluasi Tryout</h2><p class="muted">Masukkan hasil tryout untuk melihat perkembangan skor.</p>
+   <form id="scoreForm"><div class="row"><div><label>Tanggal</label><input id="scoreDate" type="date" required></div><div><label>Nama tryout</label><input id="scoreName" required placeholder="Tryout 01"></div><div><label>Skor</label><input id="scoreValue" type="number" min="0" max="1000" required></div><button class="btn primary">Tambah skor</button></div></form>
+   <div id="scoreList" class="list"></div><div class="stat" style="margin-top:12px"><span class="mono">RATA-RATA SKOR</span><strong id="average">0</strong></div>
+  </div>
+  <div class="panel"><h2>Evaluasi</h2><label for="evaluation">Apa yang sudah baik, apa yang perlu diperbaiki, dan rencana berikutnya?</label><textarea id="evaluation" placeholder="Tulis evaluasi tryout di sini..."></textarea><button class="btn primary" id="saveEvaluation">Simpan evaluasi</button><span id="evalStatus" class="muted"></span></div>
+ </section>
+
+ <section id="scrapbook" class="tab hidden">
+  <div class="panel"><h2>Scrapbook & Catatan</h2><p class="muted">Simpan kutipan, catatan buku/film, atau momen belajar.</p>
+   <form id="noteForm"><label>Judul</label><input id="noteTitle" required placeholder="Judul catatan"><label>Isi catatan</label><textarea id="noteBody" required placeholder="Tulis di sini..."></textarea><button class="btn primary">Simpan catatan</button></form>
+   <div id="noteList" class="list"></div>
+  </div>
+ </section>
+</main>
+<footer>ASSA ACADEMIC DIVISION · KEEP YOUR TIMELINE IN ORDER</footer>
+<script>
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().slice(0,10);
+const defaultData = {schedule:[],materials:[],scores:[],notes:[],habits:{},mood:{},evaluation:""};
+let data;
+try { data = {...defaultData,...JSON.parse(localStorage.getItem("assaStudyData")||"{}")}; } catch { data = {...defaultData}; }
+function save(){localStorage.setItem("assaStudyData",JSON.stringify(data));renderAll();}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));
+ document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("hidden",tab.id!==btn.dataset.tab));
+}));
+$("date").value=today();$("filterDate").value=today();$("scoreDate").value=today();
+$("scheduleForm").addEventListener("submit",e=>{e.preventDefault();data.schedule.push({id:Date.now(),task:$("task").value,date:$("date").value,time:$("time").value,category:$("category").value,done:false});e.target.reset();$("date").value=today();save();});
+$("filterDate").addEventListener("change",renderSchedule);$("filterStatus").addEventListener("change",renderSchedule);
+function renderSchedule(){
+ const date=$("filterDate").value,status=$("filterStatus").value;
+ const items=data.schedule.filter(x=>(!date||x.date===date)&&(status==="all"||(status==="done"&&x.done)||(status==="pending"&&!x.done))).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $("scheduleList").innerHTML=items.length?items.map(x=>`<div class="item"><div><strong class="${x.done?'done':''}">${escapeHTML(x.task)}</strong><br><small>${escapeHTML(x.date)} · ${escapeHTML(x.time)} · ${escapeHTML(x.category)}</small></div><div><button class="btn" onclick="toggleTask(${x.id})">${x.done?'Batal':'Selesai'}</button> <button class="btn danger" onclick="deleteTask(${x.id})">Hapus</button></div></div>`).join(""):'<p class="muted">Belum ada jadwal untuk filter ini.</p>';
+}
+window.toggleTask=id=>{const x=data.schedule.find(x=>x.id===id);if(x)x.done=!x.done;save();};
+window.deleteTask=id=>{data.schedule=data.schedule.filter(x=>x.id!==id);save();};
+const habitNames=["Belajar minimal 1 sesi","Mengerjakan latihan soal","Review materi","Istirahat cukup"];
+function renderHabits(){
+ const key=today();data.habits[key]??=[];
+ $("habits").innerHTML=habitNames.map((h,i)=>`<label style="display:flex;gap:8px;align-items:center;color:var(--cream)"><input type="checkbox" style="width:auto" ${data.habits[key].includes(i)?'checked':''} onchange="toggleHabit(${i},this.checked)"> ${h}</label>`).join("");
+}
+window.toggleHabit=(i,v)=>{const key=today();data.habits[key]??=[];data.habits[key]=v?[...new Set([...data.habits[key],i])]:data.habits[key].filter(x=>x!==i);localStorage.setItem("assaStudyData",JSON.stringify(data));renderStats();};
+$("saveMood").onclick=()=>{data.mood[today()]={mood:$("mood").value,energy:$("energy").value};$("moodSaved").textContent="Kondisi hari ini tersimpan.";localStorage.setItem("assaStudyData",JSON.stringify(data));};
+$("materialForm").addEventListener("submit",e=>{e.preventDefault();data.materials.push({id:Date.now(),subtest:$("subtest").value,material:$("material").value,questions:Number($("questions").value)||0});e.target.reset();save();});
+function renderMaterials(){$("materialList").innerHTML=data.materials.length?data.materials.map(x=>`<div class="item"><div><strong>${escapeHTML(x.material)}</strong><br><small>${escapeHTML(x.subtest)} · ${x.questions} soal</small></div><button class="btn danger" onclick="deleteMaterial(${x.id})">Hapus</button></div>`).join(""):'<p class="muted">Belum ada materi.</p>';}
+window.deleteMaterial=id=>{data.materials=data.materials.filter(x=>x.id!==id);save();};
+$("scoreForm").addEventListener("submit",e=>{e.preventDefault();data.scores.push({id:Date.now(),date:$("scoreDate").value,name:$("scoreName").value,score:Number($("scoreValue").value)});e.target.reset();$("scoreDate").value=today();save();});
+function renderScores(){const arr=[...data.scores].sort((a,b)=>a.date.localeCompare(b.date));$("scoreList").innerHTML=arr.length?arr.map(x=>`<div class="item"><div><strong>${escapeHTML(x.name)}</strong><br><small>${escapeHTML(x.date)}</small></div><strong>${x.score}</strong><button class="btn danger" onclick="deleteScore(${x.id})">Hapus</button></div>`).join(""):'<p class="muted">Belum ada hasil tryout.</p>';$("average").textContent=arr.length?Math.round(arr.reduce((s,x)=>s+x.score,0)/arr.length):0;}
+window.deleteScore=id=>{data.scores=data.scores.filter(x=>x.id!==id);save();};
+$("saveEvaluation").onclick=()=>{data.evaluation=$("evaluation").value;localStorage.setItem("assaStudyData",JSON.stringify(data));$("evalStatus").textContent=" Tersimpan.";};
+$("noteForm").addEventListener("submit",e=>{e.preventDefault();data.notes.push({id:Date.now(),title:$("noteTitle").value,body:$("noteBody").value});e.target.reset();save();});
+function renderNotes(){$("noteList").innerHTML=data.notes.length?data.notes.slice().reverse().map(x=>`<div class="item"><div><strong>${escapeHTML(x.title)}</strong><p>${escapeHTML(x.body).replace(/\n/g,"<br>")}</p></div><button class="btn danger" onclick="deleteNote(${x.id})">Hapus</button></div>`).join(""):'<p class="muted">Belum ada catatan.</p>';}
+window.deleteNote=id=>{data.notes=data.notes.filter(x=>x.id!==id);save();};
+function renderStats(){const completed=data.schedule.filter(x=>x.done&&x.date===today()).length;$("studyCount").textContent=completed;const done=data.habits[today()]||[];$("streak").textContent=done.length+" / "+habitNames.length;}
+function renderAll(){renderSchedule();renderHabits();renderMaterials();renderScores();renderNotes();renderStats();}
+$("evaluation").value=data.evaluation||"";
+const target=new Date("2027-04-01T00:00:00");$("countdown").textContent=Math.max(0,Math.ceil((target-new Date())/86400000))+" hari";
+let timer=null,remaining=25*60;
+function showTimer(){$("timerDisplay").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");}
+$("startTimer").onclick=()=>{if(timer)return;const mins=Math.max(1,Math.min(180,Number($("duration").value)||25));if(remaining<=0||remaining===25*60)remaining=mins*60;timer=setInterval(()=>{remaining--;showTimer();if(remaining<=0){clearInterval(timer);timer=null;alert("Sesi fokus selesai. Saatnya istirahat sejenak.");}},1000);};
+$("pauseTimer").onclick=()=>{clearInterval(timer);timer=null;};$("resetTimer").onclick=()=>{clearInterval(timer);timer=null;remaining=Math.max(1,Number($("duration").value)||25)*60;showTimer();};showTimer();
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="assa-study-backup.json";a.click();URL.revokeObjectURL(a.href);};
+$("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());data={...defaultData,...incoming};save();alert("Data berhasil diimpor.");}catch{alert("File JSON tidak valid.");}e.target.value="";});
+renderAll();
+</script>
+</body>
+</html>
